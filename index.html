@@ -155,6 +155,26 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
   footer{padding-bottom:90px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* kalkulator */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch}
+.calc .card{padding:30px}
+.calc label{display:block;font-weight:700;color:var(--navy);font-size:1.05rem;margin-bottom:14px}
+.calc input[type=range]{width:100%;accent-color:var(--green);height:32px;cursor:pointer}
+.scale{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:18px}
+.big b{font-size:3.4rem;line-height:1;color:var(--navy);font-weight:800}
+.big span{color:var(--muted);font-size:1.05rem}
+.result{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#dbe7f2;border-radius:var(--r);padding:30px;display:flex;flex-direction:column;justify-content:center}
+.result .yr{font-size:4.2rem;line-height:1;font-weight:800;color:#fff}
+.result p{margin:.7em 0 0}
+.result strong{color:#fff}
+.think{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.think div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.think b{display:block;color:var(--navy);margin-bottom:4px}
+.think p{margin:0;color:var(--muted);font-size:.97rem}
+.calc-cta{margin-top:28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.calc-cta p{margin:0;color:var(--muted)}
+@media (max-width:800px){.calc,.think{grid-template-columns:1fr}.big b{font-size:2.8rem}.result .yr{font-size:3.4rem}}
 </style>
 </head>
 <body>
@@ -229,6 +249,40 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
       <div class="stat"><div class="num">43</div><p>warsztaty mają średnią ocenę poniżej 4,3. A ocena to pierwsza liczba, którą klient widzi w Mapach.</p></div>
     </div>
     <p class="source">Źródło: nasza analiza publicznych wizytówek w Mapach Google dla zapytania „warsztat samochodowy” w Radomiu, grudzień 2026.</p>
+  </div>
+</section>
+
+<!-- KALKULATOR -->
+<section id="policz">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Policz sam</span>
+      <h2>Ilu klientów w roku dzwoni do konkurencji zamiast do Ciebie?</h2>
+      <p class="lead">Klient z zepsutym autem widzi w Mapach kilka warsztatów obok siebie. Wybiera w kilka sekund: po gwiazdkach, liczbie opinii i tym, czy da się od razu zadzwonić. Nie znamy Twoich liczb, więc nie zgadujemy. Ty wiesz najlepiej.</p>
+    </div>
+    <div class="calc">
+      <div class="card">
+        <label for="lost">Ilu klientów w miesiącu może wybierać inny warsztat, bo ma lepsze opinie albo działającą stronę?</label>
+        <input type="range" id="lost" min="1" max="20" value="5" aria-describedby="lostVal">
+        <div class="scale"><span>1</span><span>10</span><span>20</span></div>
+        <div class="big"><b id="lostVal">5</b><span id="lostTxt">klientów w miesiącu</span></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <span>To w ciągu roku</span>
+        <div class="yr" id="yearVal">60</div>
+        <p><strong id="yearTxt">klientów, którzy mogli przyjechać do Ciebie.</strong></p>
+        <p>Teraz pomyśl, ile zostawia u Ciebie jeden klient za jedną naprawę. I pomnóż.</p>
+      </div>
+    </div>
+    <div class="think">
+      <div><b>Jeden klient to nie jedna naprawa</b><p>Kto raz zaufa warsztatowi, wraca na przegląd, wymianę opon i klimatyzację. Co roku.</p></div>
+      <div><b>Zadowolony klient przyprowadza kolejnych</b><p>Poleca warsztat rodzinie, znajomym i sąsiadom. Klient, który pojechał gdzie indziej, poleca tamten warsztat.</p></div>
+      <div><b>Ten rachunek rośnie z każdym miesiącem</b><p>Wizytówka, która dziś nie przekonuje, jutro też nie przekona. Konkurencja w tym czasie zbiera kolejne opinie.</p></div>
+    </div>
+    <div class="calc-cta">
+      <a class="btn btn-primary" href="#kontakt">Sprawdź bezpłatnie, co odstrasza Twoich klientów</a>
+      <p>Pokażemy konkretnie, co w Twojej wizytówce i na stronie warto poprawić najpierw.</p>
+    </div>
   </div>
 </section>
 
@@ -378,5 +432,6 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:.9rem;color:var
 <div class="mcta"><a class="btn btn-primary" href="#kontakt">Zamów bezpłatną analizę</a></div>
 
 <script>(function(){var m=document.querySelector('.mcta'),h=document.querySelector('.hero'),k=document.getElementById('kontakt');function u(){var y=window.scrollY,past=y>h.offsetTop+h.offsetHeight-80,atK=k.getBoundingClientRect().top<window.innerHeight;m.classList.toggle('show',past&&!atK);}window.addEventListener('scroll',u,{passive:true});u();})();</script>
+<script>(function(){var r=document.getElementById('lost');if(!r)return;function f(n,a,b,c){var d=n%10,e=n%100;return n===1?a:(d>=2&&d<=4&&(e<12||e>14))?b:c}function u(){var n=+r.value,y=n*12;document.getElementById('lostVal').textContent=n;document.getElementById('lostTxt').textContent=f(n,'klient','klientów','klientów')+' w miesiącu';document.getElementById('yearVal').textContent=y;document.getElementById('yearTxt').textContent=f(y,'klient','klientów','klientów')+', którzy mogli przyjechać do Ciebie.';}r.addEventListener('input',u);u();})();</script>
 </body>
 </html>
